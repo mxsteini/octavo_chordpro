@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": true,
+    "sourceMap": true,
+    "types": [
+      "vite/client"
+    ]
+  },
+  "exclude": [
+    "src/**/*.test.ts"
+  ]
+}

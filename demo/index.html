@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@octavo/chordpro – Demo</title>
+    <style>
+      :root {
+        --bg: #010f29;
+        --surface: #041533;
+        --raised: #0d2248;
+        --border: #1b4a66;
+        --text: #edf7ff;
+        --muted: #8bb3c9;
+        --faint: #3d5f78;
+        --attr: #ff6b6b;
+        --accent: #2ec8f0;
+        --accent-soft: rgba(46, 200, 240, 0.12);
+        --gold: #d2a46a;
+        --gold-soft: rgba(210, 164, 106, 0.12);
+        --gold-text: #e2b574;
+      }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--text);
+        font-family: system-ui, sans-serif;
+      }
+      #root {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        box-sizing: border-box;
+        padding: 24px;
+        gap: 16px;
+      }
+      pre {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./demo.tsx"></script>
+  </body>
+</html>

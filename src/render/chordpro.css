@@ -1,0 +1,296 @@
+/* ChordPro lines of the song view (@octavo/chordpro). Sizes and colours come from CSS variables the settings set
+   (--sz-*, --c-*), hiding from classes on a surrounding element (.hide-lyrics, .hide-diagrams …). */
+.ln-title {
+  padding-bottom: 0.45em;
+  margin-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+}
+.ln-title small {
+  display: block;
+  font-size: calc(0.55em * var(--sz-badge, 1));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-badge, var(--accent));
+}
+.ln-title b {
+  display: block;
+  font-size: calc(1.1em * var(--sz-title, 1));
+  line-height: 1.25;
+  color: var(--c-title, inherit);
+}
+.ln-title span {
+  display: block;
+  font-size: calc(0.62em * var(--sz-subtitle, 1));
+  color: var(--c-subtitle, var(--muted));
+  margin-top: 0.1em;
+}
+.ln-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.9em;
+  margin: -0.2em 0 0.45em;
+  line-height: 1.3;
+}
+.ln-meta span {
+  font-size: calc(0.6em * var(--ms, 1));
+  font-weight: 600;
+  color: var(--mc, var(--muted));
+}
+.ln-meta small {
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.ln-label {
+  margin: 0.6em 0 0.25em;
+  font-size: calc(0.6em * var(--lsz, 1));
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lc, var(--gold));
+  outline-offset: 3px;
+}
+.ln-label.verse {
+  --lsz: var(--sz-verse, 1);
+  --lc: var(--c-verse, var(--gold));
+}
+.ln-label.chorus {
+  --lsz: var(--sz-chorus, 1);
+  --lc: var(--c-chorus, var(--gold));
+}
+.ln-label.bridge {
+  --lsz: var(--sz-bridge, 1);
+  --lc: var(--c-bridge, var(--gold));
+}
+.ln-label.comment {
+  --lsz: var(--sz-comment, 1);
+  --lc: var(--c-comment, var(--gold));
+}
+.hide-badge .ln-title small,
+.hide-title .ln-title b,
+.hide-subtitle .ln-title span {
+  display: none;
+}
+.hide-badge.hide-title.hide-subtitle .ln-title {
+  display: none;
+}
+.hide-verse .ln-label.verse,
+.hide-chorus .ln-label.chorus,
+.hide-bridge .ln-label.bridge,
+.hide-comment .ln-label.comment {
+  display: none;
+}
+.hide-grid .ln-grid,
+.hide-note .ln-note {
+  display: none;
+}
+.hide-diagrams .ln-diagrams {
+  display: none;
+}
+/* chord diagrams above the song */
+.ln-diagrams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 0.8em;
+  margin: 0.15em 0 0.55em;
+  color: var(--c-diagrams, var(--accent));
+}
+.dg {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+}
+.dg figcaption {
+  font-size: calc(0.78em * var(--sz-diagrams, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dg figcaption sup {
+  margin-left: 0.15em;
+  font-size: 0.75em;
+  color: var(--muted);
+}
+.dg svg {
+  display: block;
+  width: calc(3.1em * var(--sz-diagrams, 1));
+  height: auto;
+  overflow: visible;
+}
+.dg-line {
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+  stroke-width: 0.8;
+}
+.dg-nut {
+  stroke: currentColor;
+  stroke-width: 2.8;
+}
+.dg-dot {
+  fill: currentColor;
+}
+.dg-open {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+.dg-mute {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.dg-fret {
+  fill: var(--muted);
+  font-size: 7.5px;
+  font-weight: 700;
+}
+.hide-lyrics .wd > span {
+  display: none;
+}
+.ln-gap {
+  height: 0.5em;
+}
+.ln-lyric {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 0.2em;
+  line-height: 1.3;
+}
+.ln-lyric.indent {
+  padding-left: 1.25em;
+}
+.wg {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+.wd {
+  display: inline-flex;
+  flex-direction: column;
+}
+.wd i {
+  position: relative;
+  z-index: 1;
+  font-style: normal;
+  font-weight: 700;
+  font-size: calc(0.82em * var(--sz-chords, 1));
+  padding-right: 0.45em;
+  white-space: pre;
+}
+.wd i .ch-main {
+  font-size: calc(1em * var(--sz-slash-main, 1));
+  filter: saturate(var(--sat-slash-main, 1));
+}
+.wd i .ch-bass {
+  font-size: calc(1em * var(--sz-slash-bass, 1));
+  filter: saturate(var(--sat-slash-bass, 1));
+}
+.wd span {
+  white-space: pre;
+  font-size: calc(1em * var(--sz-lyrics, 1));
+  color: var(--c-lyrics, inherit);
+}
+.ln-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0.1em 0 0.35em;
+}
+.ln-grid span {
+  min-width: 2.2em;
+  padding: 0.08em 0.45em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  color: var(--c-grid, var(--accent));
+  font-weight: 700;
+  font-size: calc(0.8em * var(--sz-grid, 1));
+}
+.ln-note {
+  display: inline-block;
+  margin: 0.1em 0 0.35em;
+  padding: 0.15em 0.6em;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  color: var(--c-note, var(--gold-text));
+  font-style: italic;
+  font-size: calc(0.7em * var(--sz-note, 1));
+}
+/* ABC blocks: the SVG scales to the column, colour from the text */
+.ln-abc {
+  margin: 0.2em 0 0.5em;
+  color: var(--c-abc, var(--c-lyrics, inherit));
+}
+.ln-abc figcaption {
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-verse, var(--gold));
+  margin-bottom: 0.2em;
+}
+.ln-abc-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ln-abc.pending {
+  font-size: 0.6em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* marks (mf, STOP, jumps) and the wedges of crescendo and decrescendo stand in the chord row */
+.wd i .mk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-right: 0.35em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  color: var(--c-attrs, var(--gold));
+  font:
+    italic 700 0.95em Georgia,
+    'Times New Roman',
+    serif;
+  font-size: calc(0.95em * var(--sz-attrs, 1));
+  vertical-align: baseline;
+}
+.wd i .mk.cue {
+  font: 700 0.8em var(--font-ui, system-ui, sans-serif);
+  font-size: calc(0.8em * var(--sz-attrs, 1));
+  letter-spacing: 0.06em;
+  border-radius: 0.3em;
+  color: var(--c-attrs, var(--text));
+}
+.wd i .mk.stop {
+  border-width: 2px;
+  color: var(--c-attrs, var(--attr, #ff6b6b));
+}
+.wd i .mk.jump {
+  font: 700 0.8em var(--font-ui, system-ui, sans-serif);
+  font-size: calc(0.8em * var(--sz-attrs, 1));
+  border-radius: 0.3em;
+  border-width: 2px;
+  color: var(--c-attrs, var(--accent));
+}
+.ln-lyric .hp {
+  position: absolute;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--c-attrs, var(--gold));
+}
+.hide-attrs .wd i .mk,
+.hide-attrs .ln-lyric .hp {
+  display: none;
+}
